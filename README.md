@@ -44,12 +44,32 @@ Schéma logique simplifié, établi à partir des interfaces et des réseaux con
 | Sécurité | ACL étendue de filtrage ICMP, SSH v2 sur Lomme |
 | Administration | Cisco IOS, gestion des interfaces, sauvegarde des configurations, diagnostic réseau |
 
+## Validation de la connectivité
+
+![ICMP](https://img.shields.io/badge/Tests%20ICMP-14%2F14%20r%C3%A9ussis-198754)
+
+Les captures du journal PDU fournies par l'auteur attestent de **14 tests ICMP distincts réussis sur 14 observés**, notamment entre VLAN et sites distants (Roubaix, Dunkerque, Villeneuve-d'Ascq et Marc-en-Baroeul).
+
+| Source | Destination | Statut |
+|---|---|---|
+| PC8 | PC12 | Réussi |
+| PC9 | PC15 | Réussi |
+| PC9 | PC20 | Réussi |
+| PC8 | PC0 | Réussi |
+| PC14 | PC4 | Réussi |
+| PC20 | PC6 | Réussi |
+| PC27 | PC1 | Réussi |
+
+[Consulter les 14 résultats détaillés et le plan de recette](docs/validation.md).
+
+Ce taux concerne uniquement les couples testés, et non l'ensemble des fonctionnalités du laboratoire.
+
 ## Organisation du dépôt
 
 - [Topologie Cisco Packet Tracer (.pkt)](Topologie_ECF%20ADEM_BEYYOUDH%20%281%29.pkt) : fichier original du laboratoire.
 - Configurations IOS : intégrées au fichier Packet Tracer.
 - [`docs/adressage.md`](docs/adressage.md) : plan d'adressage et inventaire.
-- [`docs/validation.md`](docs/validation.md) : procédure de recette et résultats attendus, non exécutés par le rédacteur.
+- [`docs/validation.md`](docs/validation.md) : procédure de recette et résultats ICMP observés.
 
 ## Ouvrir le laboratoire
 
@@ -63,7 +83,7 @@ L'ACL `DENY-ICMP-ROUBAIX` sur Lomme interdit notamment le trafic ICMP provenant 
 
 ## État et limites
 
-Les fonctionnalités décrites ont été identifiées dans les configurations du fichier fourni. Les tests de connectivité ne sont pas attestés par cette documentation. HSRP et Port-Security ne sont pas présents dans les configurations IOS actives inspectées et ne sont donc pas revendiqués comme réalisés.
+Les fonctionnalités décrites ont été identifiées dans les configurations du fichier fourni. Les 14 tests ICMP documentés sont attestés par les captures de l’auteur ; les autres contrôles restent à vérifier. HSRP et Port-Security ne sont pas présents dans les configurations IOS actives inspectées et ne sont donc pas revendiqués comme réalisés.
 
 Les quatre switches d'accès de Villeneuve et Marc-en-Baroeul ont des hostnames actifs différents de leurs hostnames sauvegardés : exécuter `write memory` sur ces équipements avant de sauvegarder une nouvelle version du `.pkt`.
 
