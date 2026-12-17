@@ -6,6 +6,10 @@
 
 Projet de laboratoire simulant l'interconnexion de cinq sites, avec segmentation des réseaux locaux, routage dynamique et statique, attribution centralisée des adresses et contrôle des accès. Une liaison vers un FAI simulé permet d'étudier la traduction d'adresses PAT.
 
+## Télécharger le laboratoire
+
+[**Télécharger la topologie Cisco Packet Tracer (.pkt)**](Topologie_ECF%20ADEM_BEYYOUDH%20%281%29.pkt) — ouvrir le fichier sur GitHub puis cliquer sur Download raw file.
+
 ## Architecture
 
 | 6 routeurs | 13 switches (dont 2 L3) | 29 postes | 2 serveurs |
@@ -42,15 +46,15 @@ Schéma logique simplifié, établi à partir des interfaces et des réseaux con
 
 ## Organisation du dépôt
 
-- `packet-tracer/` : emplacement prévu pour le fichier `.pkt` original, dont le transfert reste à effectuer.
-- `configurations/` : extraits des configurations IOS actives, sans commandes contenant des identifiants ou des secrets.
+- [Topologie Cisco Packet Tracer (.pkt)](Topologie_ECF%20ADEM_BEYYOUDH%20%281%29.pkt) : fichier original du laboratoire.
+- Configurations IOS : intégrées au fichier Packet Tracer.
 - [`docs/adressage.md`](docs/adressage.md) : plan d'adressage et inventaire.
 - [`docs/validation.md`](docs/validation.md) : procédure de recette et résultats attendus, non exécutés par le rédacteur.
 
 ## Ouvrir le laboratoire
 
 1. Installer Cisco Packet Tracer 9.0.1 (ou version compatible).
-2. Ouvrir le fichier `.pkt` dans le simulateur une fois celui-ci ajouté au dépôt.
+2. Télécharger le fichier `.pkt` depuis le lien ci-dessus, puis l’ouvrir dans le simulateur.
 3. Attendre la convergence du réseau, puis suivre la procédure de validation.
 
 ## Politique de filtrage
@@ -63,7 +67,7 @@ Les fonctionnalités décrites ont été identifiées dans les configurations du
 
 Les quatre switches d'accès de Villeneuve et Marc-en-Baroeul ont des hostnames actifs différents de leurs hostnames sauvegardés : exécuter `write memory` sur ces équipements avant de sauvegarder une nouvelle version du `.pkt`.
 
-> Laboratoire isolé : le fichier Packet Tracer original contient des paramètres d'authentification de TP. Vérifier qu'aucun secret réel ou réutilisé ne figure dans le fichier avant de le rendre public. Les adresses publiques utilisées font partie de la simulation et ne constituent pas des cibles réelles.
+> Laboratoire isolé : le fichier Packet Tracer original contient des paramètres d'authentification de TP. Ne jamais utiliser de secrets réels ou réutilisés dans ce laboratoire public. Les adresses publiques utilisées font partie de la simulation et ne constituent pas des cibles réelles.
 
 ---
 **Auteur : Adem Beyyoudh** · Projet pédagogique ECF réseau Cisco / AIS.
